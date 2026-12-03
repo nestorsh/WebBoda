@@ -1,6 +1,5 @@
 import Cabecera from "./Cabecera";
 import Footer from "./Footer";
-import Cuenta from "../component/CuentaAtras";
 import "../styles/Portada.css";
 import { Link, useParams } from "react-router-dom";
 import { useEffect } from "react";

@@ -4,6 +4,7 @@ import Portada from "./pages/Portada.jsx";
 import Formulario from "./pages/Formulario.jsx";
 
 
+
 export default function App() {
     return (
             <Routes>
@@ -21,7 +22,6 @@ export default function App() {
                     path="/inicio/:grupo"
                     element={<Portada />}
                 />
-
 
 
             </Routes>

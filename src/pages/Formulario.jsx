@@ -87,7 +87,7 @@ export default function Formulario(){
         return null;
     }
 
-    async function insertarInvitado(e){
+    async function actualizaMesa(e){
         const nombreNuevo=inputRef.current.value;
         setGuardandoInvitado(true);
         try{
