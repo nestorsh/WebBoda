@@ -1,0 +1,388 @@
+:root {
+    --body-privado: #d1e5f3;
+}
+
+body {
+    background-color: var(--body-privado);
+}
+
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 0 20px;
+    overflow-x: auto;
+    background-color: var(--body-privado);
+}
+
+.container h2{
+    text-align: center;
+}
+
+.tabla-enlaces {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #374151;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    margin-bottom: 5%;
+}
+
+
+
+/* Encabezado */
+.tabla-enlaces thead {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+.tabla-enlaces th {
+    padding: 17px 20px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+/* Celdas */
+.tabla-enlaces td {
+    padding: 17px 20px;
+    border-bottom: 1px solid #edf0f3;
+    vertical-align: middle;
+}
+
+/* Filas alternas */
+.tabla-enlaces tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Efecto hover */
+.tabla-enlaces tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.tabla-enlaces tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+/* Última fila */
+.tabla-enlaces tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Enlaces */
+.tabla-enlaces a {
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.tabla-enlaces a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Botón */
+.btn-hecho {
+    padding: 8px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-hecho:hover {
+    background-color: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+.selector-gestion{
+    width:100%;
+}
+
+.filtrado{
+    width:100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2%;
+    border: 3px dotted black;
+}
+
+.busquedaFiltrado{
+    width: 60%;
+    padding: 2%;
+}
+
+.busquedaFiltrado input{
+    height: 35px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #333333;
+    background-color: #ffffff;
+}
+
+.busquedaFiltrado input{
+    width: 70%;
+}
+
+.panelFiltrado{
+    width:40%;
+    display:flex;
+    gap: 16px;
+    font-weight: bold;
+}
+
+.panelFiltrado input{
+    cursor: pointer;
+}
+
+.box-mesas{
+    width:100%;
+    margin-bottom: 2%;
+    border: 3px dotted black;
+    padding: 2%;
+}
+
+.box-mesas input{
+    margin-left: 2%;
+    width: 40%;
+}
+
+#numerico{
+    width:10%;
+    margin-left: 2%;
+}
+
+
+:root {
+    --fondo-admin: #f7f5f2;
+    --granate: #582525;
+    --verde-admin: #3db68e;
+    --texto-secundario: #77716e;
+}
+
+/* Contenedor general */
+.administracion {
+    max-width: 1300px;
+    margin: 35px auto;
+}
+
+/* Bienvenida */
+.bienvenida {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    margin-bottom: 35px;
+    background: #edf6f1;
+    border: 1px solid #d5e9dd;
+    border-radius: 12px;
+}
+
+.bienvenida-icono {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.bienvenida-etiqueta {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    color: #43856a;
+}
+
+.bienvenida-texto h4 {
+    margin: 4px 0;
+    color: var(--granate);
+    font-size: 18px;
+}
+
+.bienvenida-texto p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+/* Cabecera */
+.cabecera-administracion {
+    margin-bottom: 28px;
+}
+
+.subtitulo-admin {
+    color: #43856a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cabecera-administracion h2 {
+    color: var(--granate);
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.cabecera-administracion p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Panel de filtros */
+.panel-filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #eae5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+
+.busqueda-filtrado {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+}
+
+.busqueda-filtrado label,
+.filtros-titulo {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--granate);
+    letter-spacing: 0.5px;
+}
+
+.busqueda-filtrado input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #ded8d3;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #fcfbfa;
+    transition: 0.3s;
+}
+
+.busqueda-filtrado input:focus {
+    border-color: var(--verde-admin);
+    box-shadow: 0 0 0 3px rgba(61,182,142,0.12);
+}
+
+/* Opciones de filtrado */
+.filtros-opciones {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filtros-titulo {
+    margin-right: 5px;
+}
+
+.filtro-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #514a47;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filtro-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--verde-admin);
+    cursor: pointer;
+}
+
+/* Móviles */
+@media screen and (max-width: 768px) {
+
+    .administracion {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .cabecera-administracion h2 {
+        font-size: 24px;
+    }
+
+    .panel-filtros {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        gap: 22px;
+    }
+
+    .filtros-opciones {
+        gap: 15px;
+    }
+
+    .filtros-titulo {
+        width: 100%;
+    }
+
+}
+
+@media screen and (max-width: 460px) {
+
+    .bienvenida {
+        padding: 14px;
+    }
+
+    .bienvenida-texto p {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .cabecera-administracion h2 {
+        font-size: 21px;
+    }
+
+}
+
+
+/* Responsive */
+@media (max-width: 650px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .tabla-enlaces {
+        font-size: 13px;
+    }
+
+    .tabla-enlaces th,
+    .tabla-enlaces td {
+        padding: 13px 10px;
+    }
+}
