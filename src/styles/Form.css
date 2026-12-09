@@ -5,12 +5,13 @@
 }
 
 body {
-    background-color: var(--body);
+    background-color: #F3EBDD;
 }
 
 .container {
   width: min(100% - 2rem, 1100px);
   margin-inline: auto;
+  background-color: var(--body);
 }
 
 .form-group {
@@ -120,15 +121,29 @@ select {
 }
 
 #caja_extra input{
-     border-radius: 5px;
+    height: 35px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #333333;
+    background-color: #ffffff;
 }
 
 #caja_extra button{
     background-color: var(--aceptar);
-    font-weight: 600; /* Texto ligeramente grueso */
     letter-spacing: 0.5px;
-    border-radius: 5px;
     margin-left: 1%;
+    padding: 8px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 .caja label{
