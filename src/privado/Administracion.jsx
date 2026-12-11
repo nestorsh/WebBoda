@@ -214,7 +214,7 @@ export default function Administracion(){
                         )}
 
                         {/* Encabezado */}
-                        <div className="cabecera-administracion">
+                        <div className="cabecera-inicial">
                             <div>
                                 <h2>Gestión de invitados</h2>
                             </div>

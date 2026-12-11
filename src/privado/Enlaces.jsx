@@ -49,7 +49,11 @@ async function actualizaInvitacion(id_grupo) {
             <Cabecera />
             <div className='fondo-privado'>
                 <div className="container-privado">
-                    <h2>Administración - Enlaces por grupo</h2>
+                    <div className='administracion'>
+                        <div className='cabecera-inicial'>
+                            <h2>Administración - Enlaces por grupo</h2>
+                        </div>
+                    </div>
                     <table className="tabla-enlaces">
                         <thead>
                             <tr>

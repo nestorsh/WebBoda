@@ -46,47 +46,48 @@ export default function Mesas(){
             <Cabecera /> 
             <div className='fondo-privado'>
                 <div className="container-privado">
-                    
-                    <div className="gestion-mesas">
-                        <h2>Gestión de mesas</h2>
+                    <div className='administracion'>
+                        <div className="cabecera-inicial">
+                            <h2>Gestión de mesas</h2>
 
-                        <div className="panel-mesas">
-                            <form onSubmit={guardarRespuestas} className="form-mesas">
+                            <div className="panel-mesas">
+                                <form onSubmit={guardarRespuestas} className="form-mesas">
 
-                                <div className="campo-mesa">
-                                    <label htmlFor="mesa">Nueva mesa</label>
-                                    <input
-                                        id="mesa"
-                                        type="text"
-                                        name="mesa"
-                                        placeholder="Escribe el nombre de la mesa"
-                                        required
-                                    />
-                                </div>
+                                    <div className="campo-mesa">
+                                        <label htmlFor="mesa">Nueva mesa</label>
+                                        <input
+                                            id="mesa"
+                                            type="text"
+                                            name="mesa"
+                                            placeholder="Escribe el nombre de la mesa"
+                                            required
+                                        />
+                                    </div>
 
-                                <div className="campo-personas">
-                                    <label htmlFor="numerico">Número de personas</label>
-                                    <input
-                                        id="numerico"
-                                        type="number"
-                                        name="personas"
-                                        min="1"
-                                        max="10"
-                                        step="1"
-                                        defaultValue="6"
-                                        required
-                                    />
-                                </div>
+                                    <div className="campo-personas">
+                                        <label htmlFor="numerico">Número de personas</label>
+                                        <input
+                                            id="numerico"
+                                            type="number"
+                                            name="personas"
+                                            min="1"
+                                            max="10"
+                                            step="1"
+                                            defaultValue="6"
+                                            required
+                                        />
+                                    </div>
 
-                                <div className="acciones-mesas">
-                                    <input
-                                        type="submit"
-                                        value="Guardar"
-                                        className="btn-hecho"
-                                    />
-                                </div>
+                                    <div className="acciones-mesas">
+                                        <input
+                                            type="submit"
+                                            value="Guardar"
+                                            className="btn-hecho"
+                                        />
+                                    </div>
 
-                            </form>
+                                </form>
+                            </div>
                         </div>
                     </div>
 
