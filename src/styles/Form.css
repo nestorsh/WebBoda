@@ -4,14 +4,14 @@
     --body: #F3EBDD;
 }
 
-body {
+.fondo {
     background-color: #F3EBDD;
+    padding-top: 2%;
 }
-
 .container {
   width: min(100% - 2rem, 1100px);
   margin-inline: auto;
-  background-color: var(--body);
+
 }
 
 .form-group {
@@ -29,7 +29,6 @@ body {
 }
 
 #intro-asistencia{
-    margin-top: 2%;
     background-color: var(--cabecera);
     
     /* Mantenemos tus estilos y corregimos el centrado */

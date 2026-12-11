@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../utils/supabase'
-import "./EstiloPrivado.css"
+import "../styles/EstiloPrivado.css"
 import Cabecera from "./CabeceraPrivada";
 import Paginacion from "./Paginacion";
 import { useLocation } from "react-router-dom";
@@ -189,124 +189,130 @@ export default function Administracion(){
 
     return (
         <>
-        <Cabecera />        
-        <div className="container">
-            
-            <div className="administracion">
+        <div className='pagina-privada'>
+            <Cabecera />   
+            <div className='fondo-privado'>    
+                <div className="container-privado">
+                    
+                    <div className="administracion">
 
-                {/* Bienvenida */}
-                {usuarioRegistrado && (
-                    <div className="bienvenida">
-                        <div className="bienvenida-icono">
-                            <span>👋</span>
+                        {/* Bienvenida */}
+                        {usuarioRegistrado && (
+                            <div className="bienvenida">
+                                <div className="bienvenida-icono">
+                                    <span>👋</span>
+                                </div>
+
+                                <div className="bienvenida-texto">
+                                    <span className="bienvenida-etiqueta">
+                                        SESIÓN INICIADA
+                                    </span>
+                                    <h4>¡Bienvenido!</h4>
+                                    <p>{usuarioRegistrado.email}</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Encabezado */}
+                        <div className="cabecera-administracion">
+                            <div>
+                                <h2>Gestión de invitados</h2>
+                            </div>
                         </div>
 
-                        <div className="bienvenida-texto">
-                            <span className="bienvenida-etiqueta">
-                                SESIÓN INICIADA
-                            </span>
-                            <h4>¡Bienvenido!</h4>
-                            <p>{usuarioRegistrado.email}</p>
+                        {/* Filtros */}
+                        <div className="panel-filtros">
+
+                            <div className="busqueda-filtrado">
+                                <label htmlFor="buscarInvitado">
+                                    Buscar invitados
+                                </label>
+
+                                <input
+                                    id="buscarInvitado"
+                                    type="text"
+                                    placeholder="Escribe un nombre..."
+                                    onChange={filtrado}
+                                />
+                            </div>
+
+                            <div className="filtros-opciones">
+
+                                <span className="filtros-titulo">
+                                    Filtrar por
+                                </span>
+
+                                <label className="filtro-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        name="filtradoEnviado"
+                                        value="enviado"
+                                        onChange={(e) => setEnvio(e.target.checked)}
+                                    />
+                                    <span>Envío</span>
+                                </label>
+
+                                <label className="filtro-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        name="filtradoAsistencia"
+                                        value="asiste"
+                                        onChange={(e) => setAsistencia(e.target.checked)}
+                                    />
+                                    <span>Asiste</span>
+                                </label>
+
+                            </div>
+
                         </div>
-                    </div>
-                )}
 
-                {/* Encabezado */}
-                <div className="cabecera-administracion">
-                    <div>
-                        <h2>Gestión de invitados</h2>
                     </div>
+
+                    <table className="tabla-enlaces">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Grupo</th>
+                                <th scope="col">Enlace</th>
+                                <th scope="col">Invitación</th>
+                                <th scope="col">Contestación</th>
+                                <th scope="col">Mesa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {invitadosPaginados.map((invitado, index) => (
+                                <tr key={index}>
+                                    <td>{invitado.nombre}</td>
+                                    <td>{invitado.grupo}</td>
+                                    <td>
+                                        <a href={invitado.enlace} target="_blank">Invitación</a>
+                                    </td>
+                                    <td>
+                                        {invitado.invitado?"Enviada":"No enviada"}
+                                    </td>
+                                    <td>
+                                        {invitado.asistencia!==null?"Ha contestado":"Sin respuesta"}
+                                    </td>
+                                    <td>
+                                        <select value={invitado.mesa} className="selector-gestion" name="selector_mesa" onChange={(e)=>actualizaMesa(invitado.id, e.target.value)} disabled={!invitado.asistencia}>
+                                            <option value="-1">Elegir mesa...</option>
+                                            {mesas.map((mesa, index) => (
+                                                (mesa.cuenta < mesa.personas || mesa.id == invitado.mesa) && <option key={mesa.id} value={mesa.id}>{mesa.nombre} ({mesa.cuenta})</option>
+                                            )
+                                            )}
+                                        </select>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    <Paginacion paginaActual={paginaActual} totalPagina={paginas} cambiarPagina={setPaginaActual}/>
+                    <br></br>
                 </div>
+            </div> 
 
-                {/* Filtros */}
-                <div className="panel-filtros">
-
-                    <div className="busqueda-filtrado">
-                        <label htmlFor="buscarInvitado">
-                            Buscar invitados
-                        </label>
-
-                        <input
-                            id="buscarInvitado"
-                            type="text"
-                            placeholder="Escribe un nombre..."
-                            onChange={filtrado}
-                        />
-                    </div>
-
-                    <div className="filtros-opciones">
-
-                        <span className="filtros-titulo">
-                            Filtrar por
-                        </span>
-
-                        <label className="filtro-checkbox">
-                            <input
-                                type="checkbox"
-                                name="filtradoEnviado"
-                                value="enviado"
-                                onChange={(e) => setEnvio(e.target.checked)}
-                            />
-                            <span>Envío</span>
-                        </label>
-
-                        <label className="filtro-checkbox">
-                            <input
-                                type="checkbox"
-                                name="filtradoAsistencia"
-                                value="asiste"
-                                onChange={(e) => setAsistencia(e.target.checked)}
-                            />
-                            <span>Asistencia</span>
-                        </label>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <table className="tabla-enlaces">
-                <thead>
-                    <tr>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Grupo</th>
-                        <th scope="col">Enlace</th>
-                        <th scope="col">Invitación</th>
-                        <th scope="col">Contestación</th>
-                        <th scope="col">Mesa</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {invitadosPaginados.map((invitado, index) => (
-                        <tr key={index}>
-                            <td>{invitado.nombre}</td>
-                            <td>{invitado.grupo}</td>
-                            <td>
-                                <a href={invitado.enlace} target="_blank">Invitación</a>
-                            </td>
-                            <td>
-                                {invitado.invitado?"Enviada":"No enviada"}
-                            </td>
-                            <td>
-                                {invitado.asistencia!==null?"Ha contestado":"Sin respuesta"}
-                            </td>
-                            <td>
-                                <select value={invitado.mesa} className="selector-gestion" name="selector_mesa" onChange={(e)=>actualizaMesa(invitado.id, e.target.value)} disabled={!invitado.asistencia}>
-                                    <option value="-1">Elegir mesa...</option>
-                                    {mesas.map((mesa, index) => (
-                                        (mesa.cuenta < mesa.personas || mesa.id == invitado.mesa) && <option key={mesa.id} value={mesa.id}>{mesa.nombre} ({mesa.cuenta})</option>
-                                    )
-                                    )}
-                                </select>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-            <Paginacion paginaActual={paginaActual} totalPagina={paginas} cambiarPagina={setPaginaActual}/>
-            <br></br>
         </div>
+        
         </>
     )
 }

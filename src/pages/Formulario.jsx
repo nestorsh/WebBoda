@@ -162,135 +162,137 @@ export default function Formulario(){
     return (
         <>
         <Cabecera />
-        <div className="container">
-            <div id="intro-asistencia" className="caja">
-                <div><h3>Formulario Asistencia - {grupo ?? null}</h3></div>
-            </div>
-
-            <div id="caja_selector" className="caja">
-                <Form.Group id="selector" controlId="invitados">
-                    <Form.Label>Selecciona un invitado/a: </Form.Label>
-                    <Form.Select name="invitados" id="invitados" value={invitadoSeleccionado} onChange={manejadorSelector}>
-                        <option key="0" value="0">Invitado...</option>
-                        {invitados.map((invitado) => (
-                            <option  key={invitado.id} value={invitado.id}>{invitado.nombre}</option>
-                        ))}   
-                    </Form.Select>
-                </Form.Group>
-                {!invitado.bebe && !invitado.menor && permiso && asistencia && <><div id="caja_extra">
-                    <br></br>
-                    <label htmlFor="invitado_nuevo">Introduce el nombre del invitado/a: </label>
-                    <input type="text" ref={inputRef} id="invitado_nuevo" name="invitado_nuevo" placeholder="Escribe su nombre..."></input>
-                    <button type="button" onClick={insertarInvitado}>Añadir</button>
-                </div></>}
-
-            </div>
-        
-            <form key={invitado.id ?? "sin-invitado"} onSubmit={guardarRespuestas}>
-                <div id="sec_asitencia" className="caja">
-                    <h4>¿Asistirás?</h4>
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_si" name="asistencia" value="true" defaultChecked={invitado.asistencia===true} onChange={(e) => setAsistencia(true)} required></input>
-                        <img className="iconos" src={iConfirmacion} alt="confirmacion" />
-                        <label htmlFor="input_si">Sí </label>  
-                    </div>
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_no" name="asistencia" value="false" defaultChecked={invitado.asistencia===false} onChange={(e) => setAsistencia(false)} required></input>
-                        <img className="iconos" src={iDeclinacion} alt="confirmacion" />
-                        <label htmlFor="input_no">No </label>
-                    </div>
+        <div className="fondo">        
+            <div className="container">
+                <div id="intro-asistencia" className="caja">
+                    <div><h3>Formulario Asistencia - {grupo ?? null}</h3></div>
                 </div>
-                {!invitado.bebe && <><div id="sec_comida" className="caja">
-                    <h4>¿Qué te gustaría comer?</h4>
-                    {!invitado.menor && !invitado.bebe &&
-                    <>
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_carne" name="comida" value="carne" defaultChecked={invitado.menu==="carne"} disabled={!asistencia} required></input>
-                        <img className="iconos" src={iCarne} alt="carne" />
-                        <label htmlFor="input_carne">Carne </label> 
-                    </div>
-                    
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_pescado" name="comida" value="pescado" defaultChecked={invitado.menu==="pescado"} disabled={!asistencia} required></input>
-                        <img className="iconos" src={iPescado} alt="pescado" />
-                        <label htmlFor="input_pescado">Pescado</label> 
-                    </div>
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_vegetariano" name="comida" value="vegetariana" defaultChecked={invitado.menu==="vegetariana"} disabled={!asistencia} required></input>
-                        <img className="iconos" src={iVegetariana} alt="vegetariana" />
-                        <label htmlFor="input_vegtariano">Opción vegetariana</label>
-                    </div>
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_celiaco" name="comida" value="celiaca" defaultChecked={invitado.menu==="celiaca"} disabled={!asistencia} required></input>
-                        <img className="iconos" src={iSinGluten} alt="sin gluten" />
-                        <label htmlFor="input_celiaco">Opción celiaca</label>
-                    </div>
-                    </>}
-                    {invitado.menor &&
-                    <>
-                    <div className="opcion-radio">
-                        <input type="radio" id="input_infantil" name="comida" value="infantil" defaultChecked={invitado.menu==="infantil"} disabled={!asistencia} required></input>
-                        <img className="iconos" src={iInfantil} alt="menú infantil" />
-                        <label htmlFor="input_infantil">Menú infantil</label>
-                    </div>
-                    </>}
-                                        
-                </div></>}
-                {!invitado.bebe && 
-                <><div id="sec_dieta" className="caja">
-                    <div className="sec-alergias">  
-                        <h4>¿Alguna alergia a tener en cuenta?</h4> 
-                        {/*<img className="iconos" src={iAlergia} alt="alergias" /> */}
-                    </div>
-                    {invitado.alergia !== null 
-                        ? <div className="caja_texto">
-                            <textarea id="alergias" name="alergias" rows="3" col="3" defaultValue={invitado.alergia} disabled={!asistencia}></textarea>
-                        </div>
-                        : <div className="caja_texto">
-                            <textarea id="alergias" name="alergias" rows="3" col="3" disabled={!asistencia}></textarea>
-                        </div>
-                    }         
-                    
-                </div></>}
-                {!invitado.bebe && !invitado.menor && 
-                <><div id="sec_cancion" className="caja">
-                    <h4>¿Te gustaría que pusieramos alguna canción?</h4>
-                    {invitado.cancion !== null 
-                        ? <div className="caja_texto">
-                            <textarea type="text" id="cancion" name="cancion" rows="3" col="3" defaultValue={invitado.cancion} disabled={!asistencia}></textarea>
-                        </div>
-                        : <div className="caja_texto">
-                            <textarea type="text" id="cancion" name="cancion" rows="3" col="3" placeholder="Escribe tu canción aquí" disabled={!asistencia}></textarea>
-                        </div>
-                    }         
-                    
-                </div></>}
-                {!invitado.bebe && !invitado.menor && 
-                <><div id="sec_sugerencias" className="caja">
-                    <h4>Por último... ¿te gustaría comentarnos algo que debamos tener en cuenta?</h4>
-                    {invitado.observaciones !== null 
-                        ? <div className="caja_texto">
-                            <textarea id="observaciones" name="observaciones" rows="3" col="3" defaultValue={invitado.observaciones} disabled={!asistencia}></textarea>
-                        </div>
-                        : <div className="caja_texto">
-                            <textarea id="observaciones" name="observaciones" rows="3" col="3" disabled={!asistencia}></textarea>
-                        </div>
-                    }         
-                    
-                </div></>}
-                
-                <div className="botonera">
-                    <input type="submit" value="Guardar"></input>
+
+                <div id="caja_selector" className="caja">
+                    <Form.Group id="selector" controlId="invitados">
+                        <Form.Label>Selecciona un invitado/a: </Form.Label>
+                        <Form.Select name="invitados" id="invitados" value={invitadoSeleccionado} onChange={manejadorSelector}>
+                            <option key="0" value="0">Invitado...</option>
+                            {invitados.map((invitado) => (
+                                <option  key={invitado.id} value={invitado.id}>{invitado.nombre}</option>
+                            ))}   
+                        </Form.Select>
+                    </Form.Group>
+                    {!invitado.bebe && !invitado.menor && permiso && asistencia && <><div id="caja_extra">
+                        <br></br>
+                        <label htmlFor="invitado_nuevo">Introduce el nombre del invitado/a: </label>
+                        <input type="text" ref={inputRef} id="invitado_nuevo" name="invitado_nuevo" placeholder="Escribe su nombre..."></input>
+                        <button type="button" onClick={insertarInvitado}>Añadir</button>
+                    </div></>}
+
                 </div>
-                
-            </form>
-            {mensajeExitoso && <div id="mensajeExito" className="alerta">
-                <span className="alerta-mensaje">{mensajeExitoso}</span>
-            </div>}
-            {mensaje && <div id="mensajeAviso" className="alerta">
-                <span className="alerta-mensaje">{mensaje}</span>
-            </div>}
- 
+            
+                <form key={invitado.id ?? "sin-invitado"} onSubmit={guardarRespuestas}>
+                    <div id="sec_asitencia" className="caja">
+                        <h4>¿Asistirás?</h4>
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_si" name="asistencia" value="true" defaultChecked={invitado.asistencia===true} onChange={(e) => setAsistencia(true)} required></input>
+                            <img className="iconos" src={iConfirmacion} alt="confirmacion" />
+                            <label htmlFor="input_si">Sí </label>  
+                        </div>
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_no" name="asistencia" value="false" defaultChecked={invitado.asistencia===false} onChange={(e) => setAsistencia(false)} required></input>
+                            <img className="iconos" src={iDeclinacion} alt="confirmacion" />
+                            <label htmlFor="input_no">No </label>
+                        </div>
+                    </div>
+                    {!invitado.bebe && <><div id="sec_comida" className="caja">
+                        <h4>¿Qué te gustaría comer?</h4>
+                        {!invitado.menor && !invitado.bebe &&
+                        <>
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_carne" name="comida" value="carne" defaultChecked={invitado.menu==="carne"} disabled={!asistencia} required></input>
+                            <img className="iconos" src={iCarne} alt="carne" />
+                            <label htmlFor="input_carne">Carne </label> 
+                        </div>
+                        
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_pescado" name="comida" value="pescado" defaultChecked={invitado.menu==="pescado"} disabled={!asistencia} required></input>
+                            <img className="iconos" src={iPescado} alt="pescado" />
+                            <label htmlFor="input_pescado">Pescado</label> 
+                        </div>
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_vegetariano" name="comida" value="vegetariana" defaultChecked={invitado.menu==="vegetariana"} disabled={!asistencia} required></input>
+                            <img className="iconos" src={iVegetariana} alt="vegetariana" />
+                            <label htmlFor="input_vegtariano">Opción vegetariana</label>
+                        </div>
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_celiaco" name="comida" value="celiaca" defaultChecked={invitado.menu==="celiaca"} disabled={!asistencia} required></input>
+                            <img className="iconos" src={iSinGluten} alt="sin gluten" />
+                            <label htmlFor="input_celiaco">Opción celiaca</label>
+                        </div>
+                        </>}
+                        {invitado.menor &&
+                        <>
+                        <div className="opcion-radio">
+                            <input type="radio" id="input_infantil" name="comida" value="infantil" defaultChecked={invitado.menu==="infantil"} disabled={!asistencia} required></input>
+                            <img className="iconos" src={iInfantil} alt="menú infantil" />
+                            <label htmlFor="input_infantil">Menú infantil</label>
+                        </div>
+                        </>}
+                                            
+                    </div></>}
+                    {!invitado.bebe && 
+                    <><div id="sec_dieta" className="caja">
+                        <div className="sec-alergias">  
+                            <h4>¿Alguna alergia a tener en cuenta?</h4> 
+                            {/*<img className="iconos" src={iAlergia} alt="alergias" /> */}
+                        </div>
+                        {invitado.alergia !== null 
+                            ? <div className="caja_texto">
+                                <textarea id="alergias" name="alergias" rows="3" col="3" defaultValue={invitado.alergia} disabled={!asistencia}></textarea>
+                            </div>
+                            : <div className="caja_texto">
+                                <textarea id="alergias" name="alergias" rows="3" col="3" disabled={!asistencia}></textarea>
+                            </div>
+                        }         
+                        
+                    </div></>}
+                    {!invitado.bebe && !invitado.menor && 
+                    <><div id="sec_cancion" className="caja">
+                        <h4>¿Te gustaría que pusieramos alguna canción?</h4>
+                        {invitado.cancion !== null 
+                            ? <div className="caja_texto">
+                                <textarea type="text" id="cancion" name="cancion" rows="3" col="3" defaultValue={invitado.cancion} disabled={!asistencia}></textarea>
+                            </div>
+                            : <div className="caja_texto">
+                                <textarea type="text" id="cancion" name="cancion" rows="3" col="3" placeholder="Escribe tu canción aquí" disabled={!asistencia}></textarea>
+                            </div>
+                        }         
+                        
+                    </div></>}
+                    {!invitado.bebe && !invitado.menor && 
+                    <><div id="sec_sugerencias" className="caja">
+                        <h4>Por último... ¿te gustaría comentarnos algo que debamos tener en cuenta?</h4>
+                        {invitado.observaciones !== null 
+                            ? <div className="caja_texto">
+                                <textarea id="observaciones" name="observaciones" rows="3" col="3" defaultValue={invitado.observaciones} disabled={!asistencia}></textarea>
+                            </div>
+                            : <div className="caja_texto">
+                                <textarea id="observaciones" name="observaciones" rows="3" col="3" disabled={!asistencia}></textarea>
+                            </div>
+                        }         
+                        
+                    </div></>}
+                    
+                    <div className="botonera">
+                        <input type="submit" value="Guardar"></input>
+                    </div>
+                    
+                </form>
+                {mensajeExitoso && <div id="mensajeExito" className="alerta">
+                    <span className="alerta-mensaje">{mensajeExitoso}</span>
+                </div>}
+                {mensaje && <div id="mensajeAviso" className="alerta">
+                    <span className="alerta-mensaje">{mensaje}</span>
+                </div>}
+    
+            </div>
         </div>
         
         <Footer />

@@ -2,21 +2,31 @@
     --body-privado: #d1e5f3;
 }
 
-body {
-    background-color: var(--body-privado);
+.pagina-privada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #d1e5f3;
 }
 
+.fondo-privado{
 
-.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-privado {
     width: 100%;
     max-width: 1100px;
     padding: 0 20px;
     overflow-x: auto;
-    background-color: var(--body-privado);
+
 }
 
 .container h2{
     text-align: center;
+
 }
 
 .tabla-enlaces {
@@ -154,12 +164,6 @@ body {
     cursor: pointer;
 }
 
-.box-mesas{
-    width:100%;
-    margin-bottom: 2%;
-    border: 3px dotted black;
-    padding: 2%;
-}
 
 .box-mesas input{
     margin-left: 2%;
@@ -167,7 +171,6 @@ body {
 }
 
 #numerico{
-    width:10%;
     margin-left: 2%;
 }
 
@@ -324,6 +327,107 @@ body {
     cursor: pointer;
 }
 
+/* CONTENEDOR GENERAL */
+.gestion-mesas {
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    background: #d3e6f2;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+/* TÍTULO */
+.gestion-mesas h2 {
+    color: #503b35;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 34px;
+}
+
+/* PANEL BLANCO */
+.panel-mesas {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 28px 25px;
+    border: 1px solid #e8e8e8;
+}
+
+/* FORMULARIO */
+.form-mesas {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+/* CAMPOS */
+.campo-mesa,
+.campo-personas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.campo-mesa {
+    flex: 1 1 250px;
+}
+
+.campo-personas {
+    flex: 0 1 190px;
+}
+
+/* ETIQUETAS */
+.form-mesas label {
+    color: #503b35;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* INPUTS */
+.form-mesas input:not([type="submit"]) {
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #d8d6d3;
+    border-radius: 9px;
+    background: #fcfbfa;
+    color: #514a46;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-mesas input:focus {
+    border-color: #8aacc3;
+}
+
+/* BOTÓN */
+.acciones-mesas {
+    display: flex;
+}
+
+.btn-hecho {
+    height: 44px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 9px;
+    background: #356d91;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-hecho:hover {
+    background: #285777;
+}
+
 /* Móviles */
 @media screen and (max-width: 768px) {
 
@@ -350,10 +454,25 @@ body {
     .filtros-titulo {
         width: 100%;
     }
+    .gestion-mesas {
+        padding: 10px 15px 20px;
+    }
+
+    .form-mesas {
+        gap: 18px;
+    }
+
+    .campo-mesa {
+        flex-basis: 100%;
+    }
+
+    .campo-personas {
+        flex: 1;
+    }
 
 }
 
-@media screen and (max-width: 460px) {
+@media screen and (max-width: 480px) {
 
     .bienvenida {
         padding: 14px;
@@ -366,6 +485,40 @@ body {
 
     .cabecera-administracion h2 {
         font-size: 21px;
+    }
+
+        .gestion-mesas {
+        padding: 10px;
+    }
+
+    .gestion-mesas h2 {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    .panel-mesas {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .form-mesas {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .campo-mesa,
+    .campo-personas {
+        width: 100%;
+        flex: auto;
+    }
+
+    .acciones-mesas {
+        width: 100%;
+    }
+
+    .btn-hecho {
+        width: 100%;
     }
 
 }

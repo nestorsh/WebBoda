@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../utils/supabase'
-import "./EstiloPrivado.css"
+import "../styles/EstiloPrivado.css"
 import Cabecera from "./CabeceraPrivada";
 
 export default function Enlaces(){
@@ -45,34 +45,40 @@ async function actualizaInvitacion(id_grupo) {
 
     return (
         <>
-        <Cabecera />       
-        <div className="container">
-            <h2>Administración - Enlaces por grupo</h2>
-            <table className="tabla-enlaces">
-                <thead>
-                    <tr>
-                        <th scope="col">Grupo</th>
-                        <th scope="col">Nombres</th>
-                        <th scope="col">Enlace</th>
-                        <th scope="col">Acción</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {enlaces.map((enlace, index) => (
-                        !enlace.invitado && <><tr key={index}>
-                            <td>{enlace.denominacion}</td>
-                            <td>{enlace.nombres}</td>
-                            <td>
-                                {enlace.enlace}
-                            </td>
-                            <td>
-                                <button className="btn-hecho" onClick={() => actualizaInvitacion(enlace.id)}>Hecho</button>
-                            </td>
-                        </tr></>
-                    ))}
-                </tbody>
-            </table>
+        <div className='pagina-privada'>
+            <Cabecera />
+            <div className='fondo-privado'>
+                <div className="container-privado">
+                    <h2>Administración - Enlaces por grupo</h2>
+                    <table className="tabla-enlaces">
+                        <thead>
+                            <tr>
+                                <th scope="col">Grupo</th>
+                                <th scope="col">Nombres</th>
+                                <th scope="col">Enlace</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {enlaces.map((enlace, index) => (
+                                !enlace.invitado && <><tr key={index}>
+                                    <td>{enlace.denominacion}</td>
+                                    <td>{enlace.nombres}</td>
+                                    <td>
+                                        {enlace.enlace}
+                                    </td>
+                                    <td>
+                                        <button className="btn-hecho" onClick={() => actualizaInvitacion(enlace.id)}>Hecho</button>
+                                    </td>
+                                </tr></>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
         </div>
+        
         </>
     )
 }

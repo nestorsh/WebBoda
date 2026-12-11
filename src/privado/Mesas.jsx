@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../utils/supabase'
-import "./EstiloPrivado.css"
+import "../styles/EstiloPrivado.css"
 import Cabecera from "./CabeceraPrivada";
 
 export default function Mesas(){
@@ -42,38 +42,78 @@ export default function Mesas(){
 
     return (
         <>
-        <Cabecera /> 
-        <div className="container">
-            <h2>Administración - Gestión mesas</h2>
-            <div className="busquedaFiltrado box-mesas">
-                <form onSubmit={guardarRespuestas}>
-                    <input type="text" name="mesa" placeholder="Escribe la nueva mesa" required></input>
-                    <input id="numerico" type="number" name="personas" min="1" max="10" step="1" defaultValue="6" required></input>
-                    <input type="submit" value="Guardar" className='btn-hecho'></input>
-                </form>
+        <div className='pagina-privada'>
+            <Cabecera /> 
+            <div className='fondo-privado'>
+                <div className="container-privado">
+                    
+                    <div className="gestion-mesas">
+                        <h2>Gestión de mesas</h2>
+
+                        <div className="panel-mesas">
+                            <form onSubmit={guardarRespuestas} className="form-mesas">
+
+                                <div className="campo-mesa">
+                                    <label htmlFor="mesa">Nueva mesa</label>
+                                    <input
+                                        id="mesa"
+                                        type="text"
+                                        name="mesa"
+                                        placeholder="Escribe el nombre de la mesa"
+                                        required
+                                    />
+                                </div>
+
+                                <div className="campo-personas">
+                                    <label htmlFor="numerico">Número de personas</label>
+                                    <input
+                                        id="numerico"
+                                        type="number"
+                                        name="personas"
+                                        min="1"
+                                        max="10"
+                                        step="1"
+                                        defaultValue="6"
+                                        required
+                                    />
+                                </div>
+
+                                <div className="acciones-mesas">
+                                    <input
+                                        type="submit"
+                                        value="Guardar"
+                                        className="btn-hecho"
+                                    />
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                    <table className="tabla-enlaces">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Invitados</th>
+                                <th scope="col">Nº invitados</th>
+                                <th scope="col">Máximo invitados</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {mesas.map((mesa, index) => (
+                                <tr key={index}>
+                                    <td>{mesa.nombre}</td>
+                                    <td>{mesa.invitados}</td>
+                                    <td>{mesa.ninvitados}</td>
+                                    <td>{mesa.personas}</td>
+                                    <td><button className='btn-hecho' onClick={()=>{borrarMesa(mesa.id)}}>Eliminar</button></td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <table className="tabla-enlaces">
-                <thead>
-                    <tr>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Invitados</th>
-                        <th scope="col">Nº invitados</th>
-                        <th scope="col">Máximo invitados</th>
-                        <th scope="col">Acción</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {mesas.map((mesa, index) => (
-                        <tr key={index}>
-                            <td>{mesa.nombre}</td>
-                            <td>{mesa.invitados}</td>
-                            <td>{mesa.ninvitados}</td>
-                            <td>{mesa.personas}</td>
-                            <td><button className='btn-hecho' onClick={()=>{borrarMesa(mesa.id)}}>Eliminar</button></td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
         </div>
         </>
     )
