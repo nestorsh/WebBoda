@@ -3,7 +3,8 @@ import { supabase } from '../utils/supabase'
 import "../styles/EstiloPrivado.css"
 import Cabecera from "./CabeceraPrivada";
 import Paginacion from "./Paginacion";
-import { useLocation } from "react-router-dom";
+import {Link, useParams, useLocation } from "react-router-dom";
+import Documentos from "../component/Documentos"
 
 
 export default function Administracion(){
@@ -268,6 +269,8 @@ export default function Administracion(){
 
                     </div>
 
+                    <Documentos />
+
                     <table className="tabla-enlaces">
                         <thead>
                             <tr>
@@ -285,7 +288,7 @@ export default function Administracion(){
                                     <td>{invitado.nombre}</td>
                                     <td>{invitado.grupo}</td>
                                     <td>
-                                        <a href={invitado.enlace} target="_blank">Invitación</a>
+                                        <Link to={`/confirmacion/${invitado.enlace.substring(invitado.enlace.lastIndexOf("/"))}/${invitado.id}`} target="_blank">Invitación</Link>
                                     </td>
                                     <td>
                                         {invitado.invitado?"Enviada":"No enviada"}

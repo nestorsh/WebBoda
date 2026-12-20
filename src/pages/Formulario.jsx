@@ -20,6 +20,7 @@ import iInfantil from "../assets/menuInfantil.png";
 
 export default function Formulario(){
     const codigoGrupo=useParams().grupo;
+    const idInvitado=useParams().id;
 
     const [invitados, setInvitados] = useState([]);
     const [invitado, setInvitado]=useState([]);
@@ -27,7 +28,7 @@ export default function Formulario(){
     const [guardando, setGuardando] = useState(false);
     const [guardandoInvitado, setGuardandoInvitado] = useState(false);
     const [mensaje, setMensaje] = useState("");
-    const [invitadoSeleccionado, setInvitadoSeleccionado]=useState(0);
+    const [invitadoSeleccionado, setInvitadoSeleccionado]=useState(idInvitado ?? 0);
     const [mensajeExitoso, setMensajeExitoso]=useState("");
     const [asistencia, setAsistencia]=useState(true);
     const [permiso, setPermiso]=useState(false);
@@ -50,17 +51,22 @@ export default function Formulario(){
             }
 
             setInvitados(data);
+            
         }
 
         obtenerInvitados();
 
-
     }, [guardando,guardandoInvitado]);
+
+    useEffect (() => {
+        manejadorSelector({target:{value:invitadoSeleccionado}})
+    }, [invitados])
 
     function manejadorSelector(e){
         setInvitadoSeleccionado(e.target.value);
         valorBusqueda=e.target.value;
         var nInvitado=invitados.find(buscarInvitado);
+        console.log(invitados)
         if (nInvitado === undefined) {
             nInvitado={
                 nombre:"",

@@ -82,6 +82,12 @@ export default function App() {
                         :<Navigate to='/login'/>}
                 />
 
+                <Route
+                    path="/confirmacion/:grupo/:id"
+                    element={usuario ? <Formulario/>
+                        :<Navigate to='/login'/>}
+                />
+
                 
 
 

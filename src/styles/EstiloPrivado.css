@@ -411,6 +411,15 @@
     background: #285777;
 }
 
+.botonera_exportar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1%;
+    gap:1%;
+
+}
+
 
 /* Móviles */
 @media screen and (max-width: 768px) {
