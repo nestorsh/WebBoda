@@ -460,6 +460,13 @@
         flex: 1;
     }
 
+    .botonera_exportar{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
 }
 
 @media screen and (max-width: 480px) {
@@ -521,3 +528,4 @@
         padding: 13px 10px;
     }
 }
+
