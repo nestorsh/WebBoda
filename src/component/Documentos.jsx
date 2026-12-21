@@ -138,10 +138,15 @@ export default function Documentos(){
         const alto = doc.internal.pageSize.getHeight();
 
         autoTable(doc, {
-            head: [['Menú','Cantidad']],
+            head: [['Mesa','Carne', 'Pescado', 'Vegetariano', 'Celiaco', 'Infantil', 'Total']],
             body: menus.map(menu =>[
-                menu.menu, 
-                menu.cuenta
+                menu.mesa, 
+                menu.carne,
+                menu.pescado,
+                menu.vegetariana,
+                menu.infantil,
+                menu.celiaca,
+                menu.total
             ]),
             startY: 40,
             headStyles: {
