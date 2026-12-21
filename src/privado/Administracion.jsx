@@ -17,6 +17,7 @@ export default function Administracion(){
     const [envio, setEnvio]=useState(false);
     const [asistencia, setAsistencia]=useState(false);
     const [invitadosPaginados, setInvitadosPaginados]=useState([]);
+    const [asistentes, setAsistentes]=useState([]);
 
     //Paginación
     const [paginaActual, setPaginaActual]=useState(1);
@@ -159,9 +160,22 @@ export default function Administracion(){
         setInvitadosPaginados(invitadosPaginar.slice(indiceInicial, indiceFinal))
     }
 
+    async function obtenAsistententes(){
+        const {data, error} = await supabase.schema('public').rpc("obtener_n_asistentes");
+        //console.log('Datos recibidos:', data);
+        if(error){
+            setError(error.message);
+            //console.error('Error de Supabase:', error);
+            return;
+        }
+        setAsistentes(data);
+    }
 
 
 
+     useEffect (() => {
+        obtenAsistententes();
+     },[])
 
 
     useEffect (() => {
@@ -184,7 +198,7 @@ export default function Administracion(){
             obtenerMesas();
         }
         
-        
+
 
     },[cambioMesa, campo, asistencia, envio, paginaActual]);
 
@@ -218,6 +232,7 @@ export default function Administracion(){
                         <div className="cabecera-inicial">
                             <div>
                                 <h2>Gestión de invitados</h2>
+                                <h4>Han confirmado su asistencia {asistentes[0]?.cuenta ?? 0} personas.</h4>
                             </div>
                         </div>
 
