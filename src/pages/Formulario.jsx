@@ -59,20 +59,21 @@ export default function Formulario(){
     }, [guardando,guardandoInvitado]);
 
     useEffect (() => {
-        manejadorSelector({target:{value:invitadoSeleccionado}})
+        manejadorSelector({target:{value:invitadoSeleccionado}},false)
     }, [invitados])
 
-    function manejadorSelector(e){
+    function manejadorSelector(e, limpiar=true){
         setInvitadoSeleccionado(e.target.value);
         valorBusqueda=e.target.value;
         var nInvitado=invitados.find(buscarInvitado);
-        console.log(invitados)
+        console.log(nInvitado)
         if (nInvitado === undefined) {
             nInvitado={
                 nombre:"",
                 asistencia:null,
                 menu:null,
                 dieta:null, 
+                alergia:null,
                 denominacion: grupo,
                 observaciones: null,
                 cancion: null
@@ -82,8 +83,12 @@ export default function Formulario(){
         setAsistencia(nInvitado.asistencia);
         setPermiso(nInvitado.permiso);
         setGrupo(nInvitado.denominacion);
-        setMensaje("");
-        setMensajeExitoso("");
+
+        if(limpiar){
+            setMensaje("");
+            setMensajeExitoso("");
+        }
+
     }
 
     function buscarInvitado(value, index, array){
@@ -249,12 +254,12 @@ export default function Formulario(){
                             <h4>¿Alguna alergia a tener en cuenta?</h4> 
                             {/*<img className="iconos" src={iAlergia} alt="alergias" /> */}
                         </div>
-                        {invitado.alergia !== null 
+                        {invitado.alergia !== null && invitado.alergia !== ""
                             ? <div className="caja_texto">
-                                <textarea id="alergias" name="alergias" rows="3" col="3" defaultValue={invitado.alergia} disabled={!asistencia}></textarea>
+                                <textarea type="text" id="alergias" name="alergias" rows="3" col="3" defaultValue={invitado.alergia} disabled={!asistencia}></textarea>
                             </div>
                             : <div className="caja_texto">
-                                <textarea id="alergias" name="alergias" rows="3" col="3" disabled={!asistencia}></textarea>
+                                <textarea type="text" id="alergias" name="alergias" rows="3" col="3" placeholder="Escribe tus alergías aquí" disabled={!asistencia}></textarea>
                             </div>
                         }         
                         
@@ -262,9 +267,9 @@ export default function Formulario(){
                     {!invitado.bebe && !invitado.menor && 
                     <><div id="sec_cancion" className="caja">
                         <h4>¿Te gustaría que pusieramos alguna canción?</h4>
-                        {invitado.cancion !== null 
+                        {invitado.cancion !== null && invitado.canción !== ""
                             ? <div className="caja_texto">
-                                <textarea type="text" id="cancion" name="cancion" rows="3" col="3" defaultValue={invitado.cancion} disabled={!asistencia}></textarea>
+                                <textarea type="text" id="cancion" name="cancion" rows="3" col="3" defaultValue={invitado.canción} disabled={!asistencia}></textarea>
                             </div>
                             : <div className="caja_texto">
                                 <textarea type="text" id="cancion" name="cancion" rows="3" col="3" placeholder="Escribe tu canción aquí" disabled={!asistencia}></textarea>
@@ -275,12 +280,12 @@ export default function Formulario(){
                     {!invitado.bebe && !invitado.menor && 
                     <><div id="sec_sugerencias" className="caja">
                         <h4>Por último... ¿te gustaría comentarnos algo que debamos tener en cuenta?</h4>
-                        {invitado.observaciones !== null 
+                        {invitado.observaciones !== null && invitado.observaciones !== ""
                             ? <div className="caja_texto">
                                 <textarea id="observaciones" name="observaciones" rows="3" col="3" defaultValue={invitado.observaciones} disabled={!asistencia}></textarea>
                             </div>
                             : <div className="caja_texto">
-                                <textarea id="observaciones" name="observaciones" rows="3" col="3" disabled={!asistencia}></textarea>
+                                <textarea id="observaciones" name="observaciones" rows="3" col="3" placeholder="Escribe tu comentario aquí" disabled={!asistencia}></textarea>
                             </div>
                         }         
                         

@@ -1,174 +1,573 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
 :root {
-    --cabecera: #ecbdbf;;
-    --aceptar: #8BB9CC;;
-    --body: #F3EBDD;
+    --cabecera: #e8d9c8;
+    --aceptar: #315f85;
+    --body: #f7f1e8;
+
+    --azul: #24577d;
+    --azul-claro: #dce8ee;
+    --azul-borde: #b7cbd7;
+    --texto: #35485a;
+    --blanco: #fffefa;
+
+    --exito: #e3eee4;
+    --aviso: #f5edda;
+}
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
 }
 
 .fondo {
-    background-color: #F3EBDD;
-    padding-top: 2%;
+    background-color: var(--body);
+    padding: 45px 0 55px;
+    min-height: 70vh;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto);
 }
-.container {
-  width: min(100% - 2rem, 1100px);
-  margin-inline: auto;
 
+.fondo .container {
+    width: min(100% - 32px, 850px);
+    margin-inline: auto;
+}
+
+/* =========================
+   CAJAS GENERALES
+========================= */
+
+.caja {
+    background-color: var(--blanco);
+    border: 1px solid var(--azul-borde);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(36, 87, 125, 0.045);
+    transition: box-shadow 0.2s ease;
+}
+
+/* =========================
+   CABECERA DEL FORMULARIO
+========================= */
+
+#intro-asistencia {
+    background-color: var(--cabecera);
+    border: 1px solid var(--azul-borde);
+    border-radius: 12px;
+    text-align: center;
+    padding: 22px 15px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+#intro-asistencia h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 600;
+    color: var(--azul);
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+/* =========================
+   SELECTOR DE INVITADOS
+========================= */
+
+#caja_selector {
+    padding-top: 22px;
+    padding-bottom: 22px;
 }
 
 .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
+#selector label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 5px;
+}
 
-.caja {
-    border: 1px solid black;
-    padding-bottom: 1%;
-    padding-left: 1%;
+select,
+#selector select {
+    width: 100%;
+    max-width: 430px;
+    padding: 12px 14px;
+    border: 1px solid var(--azul-borde);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:focus,
+#selector select:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(49, 95, 133, 0.12);
+}
+
+/* =========================
+   AÑADIR INVITADO
+========================= */
+
+#caja_extra {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e4e9ec;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+#caja_extra label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#caja_extra input {
+    width: 100%;
+    max-width: 350px;
+    height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--azul-borde);
+    border-radius: 8px;
     background-color: white;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    outline: none;
 }
 
-#intro-asistencia{
-    background-color: var(--cabecera);
-    
-    /* Mantenemos tus estilos y corregimos el centrado */
-    /*display: flex;
-    justify-content: center;
-    align-items: center;*/
-    display:block;
-    text-align: center;
-
-    /* Anulamos el padding de la derecha para recuperar la simetría */
-    padding-bottom: 0;
+#caja_extra input:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(49, 95, 133, 0.10);
 }
 
-#intro-asistencia h3{
-    display:block;
-    text-align: center;
+#caja_extra button {
+    background-color: var(--azul);
+    color: white;
+    letter-spacing: 0.3px;
+    margin-left: 8px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.opcion-radio{
+#caja_extra button:hover {
+    background-color: #193f5e;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   TÍTULOS DE LAS SECCIONES
+========================= */
+
+.caja h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--azul);
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dce5e9;
+}
+
+/* =========================
+   OPCIONES RADIO
+========================= */
+
+.opcion-radio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #e4e9ec;
+    border-radius: 9px;
+    background-color: #fffefa;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.opcion-radio:hover {
+    background-color: #f2f6f8;
+    border-color: var(--azul-borde);
+}
+
+.opcion-radio input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--azul);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.opcion-radio input[type="radio"]:checked {
+    accent-color: var(--azul);
+}
+
+.opcion-radio label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto);
+    cursor: pointer;
+    margin: 0;
+}
+
+.iconos {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+/* =========================
+   ALERGIAS Y TEXTAREAS
+========================= */
+
+.sec-alergias {
     display: flex;
     align-items: center;
 }
 
-.iconos{
-    width: 35px;
-    height: 35px;
+.sec-alergias img {
+    width: 32px;
+    height: 32px;
+    margin-left: 8px;
 }
 
-.sec-alergias{
-    display: flex;
+.caja_texto {
+    display: block;
+    text-align: center;
+    padding: 5px 0 10px;
 }
 
-.sec-alergias img{
-    width: 35px;
-    height: 35px;
-    margin-left: 2px;
+.caja_texto textarea {
+    width: 100%;
+    min-height: 85px;
+    padding: 13px 15px;
+    border: 1px solid var(--azul-borde);
+    border-radius: 9px;
+    background-color: #fffefa;
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+.caja_texto textarea:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(49, 95, 133, 0.10);
+}
+
+.caja_texto textarea:disabled {
+    background-color: #f1f1ed;
+    color: #8a9298;
+    cursor: not-allowed;
+}
+
+/* =========================
+   BOTÓN GUARDAR
+========================= */
 
 .botonera {
-    display:block;
-    text-align: center;
-    padding-bottom: 1%;
-
+    display: flex;
+    justify-content: center;
+    padding: 15px 0 25px;
 }
 
-.caja_texto{
-    display:block;
-    text-align: center;
-    padding-bottom: 2%;
-}
-
-.caja_texto textarea{
-    width:80%;
-    border-radius: 6px;
-}
-
-#caja_selector{
-    padding-top: 1%;
-}
-
-select {
-    width: 45%;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
-    cursor: pointer;
-    outline: none;
-    font-family: inherit;
-    font-size: 1rem;
-    color: #333333;
-    background-color: #ffffff;
-}
-
-#selector label{
-    font-weight:bold;
-}
-
-.botonera input{
+.botonera input {
+    width: min(100%, 280px);
+    padding: 15px 25px;
     background-color: var(--aceptar);
-    font-weight: 600; /* Texto ligeramente grueso */
-    letter-spacing: 0.5px;
-    border-radius: 5px;
-    width:40%;
-    margin-bottom: 2%;
-    margin-top: 3%;
-}
-
-#caja_extra{
-    font-weight:bold;
-}
-
-#caja_extra input{
-    height: 35px;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
     cursor: pointer;
-    outline: none;
-    font-family: inherit;
-    font-size: 1rem;
-    color: #333333;
-    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(36, 87, 125, 0.16);
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
-#caja_extra button{
-    background-color: var(--aceptar);
-    letter-spacing: 0.5px;
-    margin-left: 1%;
-    padding: 8px 16px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    color: #374151;
+.botonera input:hover {
+    background-color: #193f5e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(36, 87, 125, 0.22);
+}
+
+/* =========================
+   MENSAJES DE AVISO
+========================= */
+
+.alerta {
+    width: min(100% - 32px, 850px);
+    margin: 0 auto 18px;
+    padding: 16px 20px;
+    border: 1px solid var(--azul-borde);
+    border-radius: 9px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
     font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    line-height: 1.5;
 }
 
-.caja label{
-    margin-left: 0.5%
+#mensajeExito {
+    background-color: var(--exito);
+    color: #315b3b;
+    border-color: #b8d2bd;
 }
 
-
-.alerta{
-    width:100%;
-    border:1px solid black;
-    border-radius:8px;
-    text-align: center;
-    width: min(100% - 2rem, 1100px);
-    margin-inline: auto;
-    margin-bottom: 2%;
-    font-weight: bold;
+#mensajeAviso {
+    background-color: var(--aviso);
+    color: #79632b;
+    border-color: #e3d3a6;
 }
 
-#mensajeExito{
-    background-color: #77c489;
+/* =========================
+   DISEÑO RESPONSIVE
+========================= */
 
+@media (max-width: 600px) {
+
+    .fondo {
+        padding: 22px 0 35px;
+    }
+
+    .fondo .container {
+        width: calc(100% - 22px);
+    }
+
+    .caja {
+        padding: 19px 16px;
+        margin-bottom: 13px;
+        border-radius: 10px;
+    }
+
+    #intro-asistencia {
+        padding: 20px 10px;
+    }
+
+    #intro-asistencia h3 {
+        font-size: 25px;
+    }
+
+    .caja h4 {
+        font-size: 22px;
+    }
+
+    .opcion-radio {
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .opcion-radio label {
+        font-size: 13px;
+    }
+
+    .iconos {
+        width: 29px;
+        height: 29px;
+    }
+
+    #caja_extra input {
+        max-width: 100%;
+    }
+
+    #caja_extra button {
+        display: block;
+        margin: 12px 0 0;
+        width: 100%;
+    }
+
+    .botonera input {
+        width: 100%;
+    }
+
+    .alerta {
+        width: calc(100% - 22px);
+    }
 }
 
-#mensajeAviso{
-    background-color: #e0c66e;
+/* =====================================
+   RESPONSIVE: TABLETS Y MÓVILES
+===================================== */
 
+/* Tablets */
+@media (max-width: 900px) {
+
+    .fondo .container {
+        width: calc(100% - 32px);
+    }
+
+    .caja {
+        padding: 22px;
+    }
+
+    select,
+    #selector select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .caja_texto textarea {
+        width: 100%;
+    }
 }
+
+/* Móviles */
+@media (max-width: 600px) {
+
+    .fondo {
+        padding: 18px 0 30px;
+    }
+
+    .fondo .container {
+        width: calc(100% - 24px);
+    }
+
+    .caja {
+        padding: 18px 14px;
+        margin-bottom: 12px;
+        border-radius: 9px;
+    }
+
+    #intro-asistencia {
+        padding: 18px 10px;
+    }
+
+    #intro-asistencia h3 {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .caja h4 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    /* Selector */
+    #selector {
+        width: 100%;
+    }
+
+    select,
+    #selector select {
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+    /* Opciones */
+    .opcion-radio {
+        min-height: 48px;
+        padding: 9px;
+        gap: 9px;
+    }
+
+    .opcion-radio input[type="radio"] {
+        width: 19px;
+        height: 19px;
+    }
+
+    .opcion-radio label {
+        font-size: 13px;
+    }
+
+    .iconos {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Campos de texto */
+    .caja_texto textarea {
+        width: 100%;
+        min-height: 90px;
+        font-size: 14px;
+    }
+
+    /* Añadir invitado */
+    #caja_extra input {
+        width: 100%;
+        max-width: 100%;
+        height: 44px;
+    }
+
+    #caja_extra button {
+        width: 100%;
+        min-height: 44px;
+        margin: 12px 0 0;
+    }
+
+    /* Botón guardar */
+    .botonera {
+        padding: 10px 0 20px;
+    }
+
+    .botonera input {
+        width: 100%;
+        min-height: 48px;
+        margin: 0;
+    }
+
+    /* Mensajes */
+    .alerta {
+        width: calc(100% - 24px);
+        padding: 14px;
+        font-size: 12px;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+
+    .caja {
+        padding: 15px 11px;
+    }
+
+    #intro-asistencia h3 {
+        font-size: 21px;
+    }
+
+    .caja h4 {
+        font-size: 19px;
+    }
+
+    .opcion-radio {
+        gap: 7px;
+    }
+
+    .opcion-radio label {
+        font-size: 12px;
+    }
+
+    .iconos {
+        width: 26px;
+        height: 26px;
+    }
+}
+
 
 
