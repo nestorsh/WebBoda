@@ -32,7 +32,7 @@ function Portada() {
             <div className="portada-texto">
               
               <h1>
-                <spam className="primerNombre">Néstor</spam>
+                <span className="primerNombre">Néstor</span>
                 <span className="subtitulo">
                   <span className="ampersand">&amp;</span>
                   {" "}Kimberley

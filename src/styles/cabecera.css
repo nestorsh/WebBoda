@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
 :root{
   --fondo: #C2B8B6;
 }
@@ -35,6 +36,9 @@
   text-decoration: none;
   transition: 0.3s;
   font-weight: bold;
+
+  font-family: 'Cormorant Garamond', serif;
+
 }
 
 .nave ul a:hover {

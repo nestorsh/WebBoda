@@ -46,6 +46,11 @@ svg {
   max-width: 100%;
 }
 
+.confirmacion-ilustracion img{
+  display: block;
+  max-width: 60%;
+}
+
 
 /* PORTADA */
 

@@ -9,7 +9,8 @@ export default function Documentos(){
     const [menus, setMenus]=useState([]);
     const [alergias, setAlergias]=useState([]);
     const [lista, setLista]=useState([]);
-    const [actualiza, setActualiza]=useState(0)
+    const [actualiza, setActualiza]=useState(0);
+    const [resumen, setResumen]=useState([]);
 
     async function obtenerInvitados(){
         const {data, error} = await supabase.schema('public').rpc("obtener_invitados_por_mesa");
@@ -56,11 +57,23 @@ export default function Documentos(){
         setLista(data);
     }
 
+    async function obtenerResumen(){
+        const {data, error} = await supabase.schema('public').rpc("obtener_resumen");
+        //console.log('Datos recibidos:', data);
+        if(error){
+            setError(error.message);
+            //console.error('Error de Supabase:', error);
+            return;
+        }
+        setResumen(data);
+    }
+
     useEffect(()=>{
         obtenerInvitados();
         obtenerResumenMenus();
         obtenerAlergias();
         obtenerCanciones();
+        obtenerResumen();
     },{actualiza});
 
     function paginacion(doc,ancho, alto){
@@ -165,6 +178,36 @@ export default function Documentos(){
 
                 doc.setFontSize(14);
                 doc.text("LISTADO DE MENÚS", ancho / 2, 32, {
+                align: "center"
+                });
+            }
+        })
+
+         doc.addPage();
+
+        autoTable(doc, {
+            head: [['Menú','Cantidad']],
+            body: resumen.map(res =>[
+                res.menu,
+                res.cuenta
+            ]),
+            startY: 40,
+            headStyles: {
+                fillColor: [60, 100, 150],
+                textColor: [255, 255, 255],
+                fontStyle: 'bold'
+            },
+            styles: {
+                fontSize: 9,
+                cellPadding: 3
+            },
+
+            didDrawPage: function () {
+
+                doc.addImage(logo, 'PNG', ancho / 2 - 10, 5, 20, 20);
+
+                doc.setFontSize(14);
+                doc.text("RESUMEN MENÚS", ancho / 2, 32, {
                 align: "center"
                 });
             }
