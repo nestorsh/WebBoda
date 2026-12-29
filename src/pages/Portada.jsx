@@ -8,7 +8,7 @@ import imagenFecha from "../assets/fecha.png";
 import imagenCelebracion from "../assets/celebracion.png";
 import imagenIglesia from "../assets/iglesia.png";
 import fotoNuestra from "../assets/foto_nuestra.png";
-import collage from "../assets/collage.png";
+import collage from "../assets/collage.svg";
 import logo from "../assets/logo.png";
 import CuentaAtras from "../component/CuentaAtras";
 

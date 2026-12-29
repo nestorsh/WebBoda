@@ -95,21 +95,22 @@ svg {
 
 .subtitulo {
   display: block;
-  font-style: italic;
+  /*font-style: italic;*/
   white-space: nowrap;
 }
 
 .ampersand {
-  color: var(--verde-oscuro);
+  /*color: var(--verde-oscuro);*/
+  font-family: 'Cormorant Garamond', serif;
 }
 
 .primerNombre{
-  color:var(--coral);
+  /*color:var(--cielo);*/
   font-family: 'Cormorant Garamond', serif;
 }
 
 .subtitulo {
-  color: var(--fucsia);
+  /*color: var(--cielo);*/
   font-family: 'Cormorant Garamond', serif;
 }
 
