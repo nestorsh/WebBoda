@@ -5,10 +5,10 @@ import { Link, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import imagenFecha from "../assets/fecha.png";
-import imagenCopas from "../assets/copas.png";
+import imagenCelebracion from "../assets/celebracion.png";
 import imagenIglesia from "../assets/iglesia.png";
 import fotoNuestra from "../assets/foto_nuestra.png";
-import collage from "../assets/collage.svg";
+import collage from "../assets/collage.png";
 import logo from "../assets/logo.png";
 import CuentaAtras from "../component/CuentaAtras";
 
@@ -128,7 +128,7 @@ function Portada() {
 
             <article className="detalle">
               <div className="icono mostaza">
-                <img src={imagenCopas} alt="Imagen anillos" />
+                <img src={imagenCelebracion} alt="Imagen anillos" />
               </div>
               <h3>CELEBRACIÓN</h3>
               <p>Hotel Rural Maipez</p>
