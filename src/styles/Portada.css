@@ -107,11 +107,15 @@ svg {
 .primerNombre{
   /*color:var(--cielo);*/
   font-family: 'Cormorant Garamond', serif;
+  font-size:70px;
+  font-weight:bold;
 }
 
 .subtitulo {
   /*color: var(--cielo);*/
   font-family: 'Cormorant Garamond', serif;
+  font-size:70px;
+  font-weight:bold;
 }
 
 .raya {

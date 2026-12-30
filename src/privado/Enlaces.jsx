@@ -54,6 +54,7 @@ async function actualizaInvitacion(id_grupo) {
                             <h2>Administración - Enlaces por grupo</h2>
                         </div>
                     </div>
+                    {enlaces.length == 0 ? <h2 className='mensaje-enviados'>Ya se han enviado los enlaces</h2> :
                     <table className="tabla-enlaces">
                         <thead>
                             <tr>
@@ -77,7 +78,7 @@ async function actualizaInvitacion(id_grupo) {
                                 </tr></>
                             ))}
                         </tbody>
-                    </table>
+                    </table>}
                 </div>
             </div>
             

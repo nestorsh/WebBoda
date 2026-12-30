@@ -92,7 +92,7 @@ export default function Administracion(){
                 f_asistencia:Boolean(asistencia1)
             })
         if (error) console.error(error)
-        console.log(asistencia1, envio1);
+        //console.log(asistencia1, envio1);
         setInvitados(data)
         actualizarPaginacion(data)
     }

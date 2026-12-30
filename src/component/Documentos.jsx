@@ -98,6 +98,7 @@ export default function Documentos(){
 
     function actualizar(){
         setActualiza(actualiza+1);
+        window.location.reload();
         alert("Datos actualizados");
     }
 
@@ -151,7 +152,37 @@ export default function Documentos(){
         const alto = doc.internal.pageSize.getHeight();
 
         autoTable(doc, {
-            head: [['Mesa','Carne', 'Pescado', 'Vegetariano', 'Celiaco', 'Infantil', 'Total']],
+            head: [['Menú','Cantidad']],
+            body: resumen.map(res =>[
+                res.menu,
+                res.cuenta
+            ]),
+            startY: 40,
+            headStyles: {
+                fillColor: [60, 100, 150],
+                textColor: [255, 255, 255],
+                fontStyle: 'bold'
+            },
+            styles: {
+                fontSize: 9,
+                cellPadding: 3
+            },
+
+            didDrawPage: function () {
+
+                doc.addImage(logo, 'PNG', ancho / 2 - 10, 5, 20, 20);
+
+                doc.setFontSize(14);
+                doc.text("RESUMEN MENÚS", ancho / 2, 32, {
+                align: "center"
+                });
+            }
+        })
+
+        doc.addPage();
+
+        autoTable(doc, {
+            head: [['Mesa','Carne', 'Pescado', 'Vegetariano', 'Infantil', 'Celicaco', 'Total']],
             body: menus.map(menu =>[
                 menu.mesa, 
                 menu.carne,
@@ -184,36 +215,6 @@ export default function Documentos(){
         })
 
          doc.addPage();
-
-        autoTable(doc, {
-            head: [['Menú','Cantidad']],
-            body: resumen.map(res =>[
-                res.menu,
-                res.cuenta
-            ]),
-            startY: 40,
-            headStyles: {
-                fillColor: [60, 100, 150],
-                textColor: [255, 255, 255],
-                fontStyle: 'bold'
-            },
-            styles: {
-                fontSize: 9,
-                cellPadding: 3
-            },
-
-            didDrawPage: function () {
-
-                doc.addImage(logo, 'PNG', ancho / 2 - 10, 5, 20, 20);
-
-                doc.setFontSize(14);
-                doc.text("RESUMEN MENÚS", ancho / 2, 32, {
-                align: "center"
-                });
-            }
-        })
-
-        doc.addPage();
         
         autoTable(doc, {
             head: [['Invitado','Alergias']],
